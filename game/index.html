@@ -1144,6 +1144,26 @@
 		<script src="js/CZombie.js"></script>
 		<script src="js/IZombie.js"></script>
 		<script>
+			// Bootstrap (replaces the original obfuscated loader, which also
+			// enforced a domain/demo lock). Attribution: Plants vs. Zombies
+			// MODDED by ROBINET13 & Clay (clay.rip), dual-licensed under
+			// PolyForm Noncommercial 1.0.0 and the Changjiang River License;
+			// see LICENSE.md. Unofficial fan game; official site: pvzm.net
+			document.addEventListener("DOMContentLoaded", () => {
+				const overlay = document.createElement("div");
+				overlay.id = "dBootstrap";
+				overlay.style.cssText =
+					"position:fixed;inset:0;z-index:100000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#1a2b12;color:#fff;font-family:sans-serif;text-align:center";
+				overlay.innerHTML =
+					'<div style="font-size:34px;font-weight:bold">Plants vs. Zombies — MODDED EDITION</div>' +
+					'<button id="btnBootstrapPlay" style="font-size:26px;font-weight:bold;padding:12px 54px;cursor:pointer;border-radius:10px;border:3px solid #7cb342;background:#33691e;color:#fff">PLAY!</button>' +
+					'<div style="font-size:13px;opacity:.85">By ROBINET13 &amp; Clay (clay.rip) · Unofficial fan game, not affiliated with PopCap/EA · Official site: pvzm.net</div>';
+				document.body.appendChild(overlay);
+				document.getElementById("btnBootstrapPlay").addEventListener("click", () => {
+					overlay.remove();
+					InitGame();
+				});
+			});
 			document.addEventListener("DOMContentLoaded", (event) => {
 				// we can move only if we are not in a browser's tab
 				isBrowser = matchMedia("(display-mode: browser)").matches;
